@@ -11,7 +11,7 @@ require __DIR__ . '/../partials/sidebar.php';
       <?php require __DIR__ . '/../partials/alerts.php'; ?>
       <div class="card">
         <div class="card-body">
-          <p><strong>Patient:</strong> <?= e($appointment['patient_name']) ?></p>
+          <p><strong>Patient:</strong> <?= e(displayName($appointment['patient_name'])) ?></p>
           <p><strong>Date:</strong> <?= e(formatDate($appointment['appt_date'])) ?> at <?= e(formatTime($appointment['appt_time'])) ?></p>
 
           <form method="post" action="<?= e(appUrl('prescriptions', 'store')) ?>" enctype="multipart/form-data">
@@ -32,4 +32,5 @@ require __DIR__ . '/../partials/sidebar.php';
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

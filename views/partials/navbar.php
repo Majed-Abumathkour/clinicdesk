@@ -14,7 +14,7 @@ use core\CSRF;
 
   <ul class="navbar-nav ml-auto align-items-center">
     <li class="nav-item mr-3 text-muted small">
-      <?= e(core\Auth::currentUser()['name'] ?? 'Guest') ?>
+      <?= e(displayName(core\Auth::currentUser()['name'] ?? 'Guest')) ?>
     </li>
     <li class="nav-item">
       <form method="post" action="<?= e(appUrl('auth', 'logout')) ?>" class="m-0">
@@ -24,4 +24,5 @@ use core\CSRF;
     </li>
   </ul>
 </nav>
+
 

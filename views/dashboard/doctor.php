@@ -23,7 +23,7 @@ require __DIR__ . '/../partials/sidebar.php';
               <?php foreach ($todayAppointments as $appt): ?>
                 <tr>
                   <td><?= e(formatTime($appt['appt_time'])) ?></td>
-                  <td><?= e($appt['patient_name']) ?></td>
+                  <td><?= e(displayName($appt['patient_name'])) ?></td>
                   <td><span class="badge badge-info"><?= e($appt['status']) ?></span></td>
                   <td><?= e($appt['reason'] ?? '-') ?></td>
                 </tr>
@@ -43,7 +43,7 @@ require __DIR__ . '/../partials/sidebar.php';
                 <tr>
                   <td><?= e(formatDate($appt['appt_date'])) ?></td>
                   <td><?= e(formatTime($appt['appt_time'])) ?></td>
-                  <td><?= e($appt['patient_name']) ?></td>
+                  <td><?= e(displayName($appt['patient_name'])) ?></td>
                   <td><span class="badge badge-secondary"><?= e($appt['status']) ?></span></td>
                 </tr>
               <?php endforeach; ?>
@@ -55,4 +55,5 @@ require __DIR__ . '/../partials/sidebar.php';
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

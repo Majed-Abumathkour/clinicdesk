@@ -7,7 +7,15 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/config/config.php';
-require_once __DIR__ . '/config/database.php';
+
+$databaseConfigPath = __DIR__ . '/config/database.php';
+if (!is_file($databaseConfigPath)) {
+    http_response_code(500);
+    echo 'Missing config/database.php. Copy config/database.example.php to config/database.php and update the database settings.';
+    exit;
+}
+
+require_once $databaseConfigPath;
 require_once __DIR__ . '/core/helpers.php';
 require_once __DIR__ . '/core/Database.php';
 require_once __DIR__ . '/core/Auth.php';
@@ -97,3 +105,4 @@ if (!method_exists($controller, $method)) {
 }
 
 $controller->{$method}();
+

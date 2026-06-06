@@ -54,8 +54,8 @@ foreach ($weeklyStatus as $row) {
             <tbody>
               <?php foreach ($recentAppointments as $item): ?>
                 <tr>
-                  <td><?= e($item['patient_name']) ?></td>
-                  <td><?= e($item['doctor_name']) ?></td>
+                  <td><?= e(displayName($item['patient_name'])) ?></td>
+                  <td><?= e(displayName($item['doctor_name'])) ?></td>
                   <td><?= e(formatDate($item['appt_date'])) ?></td>
                   <td><?= e(formatTime($item['appt_time'])) ?></td>
                   <td><span class="badge badge-info"><?= e($item['status']) ?></span></td>
@@ -69,4 +69,5 @@ foreach ($weeklyStatus as $row) {
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

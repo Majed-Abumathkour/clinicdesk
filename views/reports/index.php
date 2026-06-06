@@ -28,7 +28,7 @@ $exportUrl = appUrl('reports', 'index', array_merge($queryBase, ['export' => 'cs
               <select class="form-control" name="doctor_id">
                 <option value="0">All Doctors</option>
                 <?php foreach ($doctors as $doctor): ?>
-                  <option value="<?= e((string)$doctor['id']) ?>" <?= (int)$filters['doctor_id'] === (int)$doctor['id'] ? 'selected' : '' ?>><?= e($doctor['name']) ?></option>
+                  <option value="<?= e((string)$doctor['id']) ?>" <?= (int)$filters['doctor_id'] === (int)$doctor['id'] ? 'selected' : '' ?>><?= e(displayName($doctor['name'])) ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
@@ -53,8 +53,8 @@ $exportUrl = appUrl('reports', 'index', array_merge($queryBase, ['export' => 'cs
                 <tbody>
                   <?php foreach ($rows as $row): ?>
                     <tr>
-                      <td><?= e($row['patient_name']) ?></td>
-                      <td><?= e($row['doctor_name']) ?></td>
+                      <td><?= e(displayName($row['patient_name'])) ?></td>
+                      <td><?= e(displayName($row['doctor_name'])) ?></td>
                       <td><?= e($row['specialization_name']) ?></td>
                       <td><?= e(formatDate($row['appt_date'])) ?></td>
                       <td><?= e(formatTime($row['appt_time'])) ?></td>
@@ -79,4 +79,5 @@ $exportUrl = appUrl('reports', 'index', array_merge($queryBase, ['export' => 'cs
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

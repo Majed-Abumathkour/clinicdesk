@@ -1,7 +1,36 @@
 <?php
 
 $role = core\Auth::role();
-$current = currentPage();
+$currentPage = currentPage();
+$currentAction = currentAction();
+
+$isActiveLink = static function (array $link) use ($currentPage, $currentAction): bool {
+    if ($currentPage !== $link['page']) {
+        return false;
+    }
+
+    if ($link['page'] === 'users') {
+        $profileActions = ['profile', 'updateProfile'];
+        return $link['action'] === 'profile'
+            ? in_array($currentAction, $profileActions, true)
+            : !in_array($currentAction, $profileActions, true);
+    }
+
+    if ($link['page'] === 'doctors') {
+        $specializationActions = ['specializations', 'addSpecialization', 'deleteSpecialization'];
+        return $link['action'] === 'specializations'
+            ? in_array($currentAction, $specializationActions, true)
+            : !in_array($currentAction, $specializationActions, true);
+    }
+
+    if ($link['page'] === 'appointments') {
+        return $link['action'] === 'create'
+            ? $currentAction === 'create'
+            : $currentAction !== 'create';
+    }
+
+    return $currentAction === $link['action'];
+};
 
 $links = [
     ['label' => 'Dashboard', 'page' => 'dashboard', 'action' => 'index', 'roles' => ['admin', 'doctor', 'patient'], 'icon' => 'fas fa-tachometer-alt'],
@@ -23,7 +52,7 @@ $links = [
   <div class="sidebar">
     <div class="user-panel mt-3 pb-3 mb-3 d-flex">
       <div class="info">
-        <span class="d-block text-white"><?= e(core\Auth::currentUser()['name'] ?? '') ?></span>
+        <span class="d-block text-white"><?= e(displayName(core\Auth::currentUser()['name'] ?? '')) ?></span>
         <small class="text-muted text-uppercase"><?= e($role) ?></small>
       </div>
     </div>
@@ -32,7 +61,7 @@ $links = [
       <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
         <?php foreach ($links as $link): ?>
           <?php if (!in_array($role, $link['roles'], true)) { continue; } ?>
-          <?php $active = $current === $link['page'] ? 'active' : ''; ?>
+          <?php $active = $isActiveLink($link) ? 'active' : ''; ?>
           <li class="nav-item">
             <a href="<?= e(appUrl($link['page'], $link['action'])) ?>" class="nav-link <?= e($active) ?>">
               <i class="nav-icon <?= e($link['icon']) ?>"></i>
@@ -44,3 +73,5 @@ $links = [
     </nav>
   </div>
 </aside>
+
+

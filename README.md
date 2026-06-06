@@ -1,4 +1,4 @@
-﻿# ClinicDesk (Core Scope)
+# ClinicDesk (Core Scope)
 
 ClinicDesk is a private, role-based clinic management dashboard built with pure PHP + MySQL + AdminLTE.
 
@@ -24,8 +24,13 @@ This project uses a front-controller architecture:
 ## Database Setup
 
 1. Open phpMyAdmin.
-2. Import `database/schema.sql`.
-3. Confirm database name is `clinicdesk_db`.
+2. Create/import the database using `database/schema.sql`.
+3. Copy `config/database.example.php` to `config/database.php`.
+4. Confirm the constants match your local XAMPP database:
+   - `DB_HOST=localhost`
+   - `DB_USER=root`
+   - `DB_PASS=`
+   - `DB_NAME=clinicdesk_db`
 
 Seeded admin account:
 
@@ -49,3 +54,20 @@ Seeded admin account:
 - `config/database.php` is git-ignored.
 - Do not expose database credentials in commits.
 - This implementation covers the core scope (not advanced challenge features).
+
+## Submission Package
+
+The bundled AdminLTE folder was reduced to only the files used by the app:
+
+- `dist/css/adminlte.min.css`
+- `dist/js/adminlte.min.js`
+- `plugins/jquery/jquery.min.js`
+- `plugins/bootstrap/js/bootstrap.bundle.min.js`
+- `plugins/datatables/jquery.dataTables.min.js`
+- `plugins/datatables-bs4/css/dataTables.bootstrap4.min.css`
+- `plugins/datatables-bs4/js/dataTables.bootstrap4.min.js`
+- `plugins/fontawesome-free/css/all.min.css`
+- FontAwesome `.woff2` webfonts
+- AdminLTE `LICENSE`
+
+The submission zip excludes `.git`, local DB credentials, uploaded files, and the original instructions document.

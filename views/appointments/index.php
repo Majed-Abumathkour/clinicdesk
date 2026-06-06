@@ -45,7 +45,7 @@ $statusClass = [
                 <select name="doctor_id" class="form-control">
                   <option value="0">All Doctors</option>
                   <?php foreach ($doctors as $doctor): ?>
-                    <option value="<?= e((string)$doctor['id']) ?>" <?= (int)$filters['doctor_id'] === (int)$doctor['id'] ? 'selected' : '' ?>><?= e($doctor['name']) ?></option>
+                    <option value="<?= e((string)$doctor['id']) ?>" <?= (int)$filters['doctor_id'] === (int)$doctor['id'] ? 'selected' : '' ?>><?= e(displayName($doctor['name'])) ?></option>
                   <?php endforeach; ?>
                 </select>
               </div>
@@ -78,8 +78,8 @@ $statusClass = [
                   <tr>
                     <td><?= e(formatDate($appt['appt_date'])) ?></td>
                     <td><?= e(formatTime($appt['appt_time'])) ?></td>
-                    <?php if ($role !== 'patient'): ?><td><?= e($appt['patient_name'] ?? '-') ?></td><?php endif; ?>
-                    <?php if ($role !== 'doctor'): ?><td><?= e($appt['doctor_name'] ?? '-') ?></td><?php endif; ?>
+                    <?php if ($role !== 'patient'): ?><td><?= e(displayName($appt['patient_name'] ?? '')) ?></td><?php endif; ?>
+                    <?php if ($role !== 'doctor'): ?><td><?= e(displayName($appt['doctor_name'] ?? '')) ?></td><?php endif; ?>
                     <td><span class="badge badge-<?= e($statusClass[$appt['status']] ?? 'secondary') ?>"><?= e($appt['status']) ?></span></td>
                     <td><?= e($appt['reason'] ?? '-') ?></td>
                     <td>
@@ -119,4 +119,5 @@ $statusClass = [
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

@@ -15,7 +15,7 @@ require __DIR__ . '/../partials/sidebar.php';
             <tbody>
               <?php foreach ($prescriptions as $p): ?>
                 <tr>
-                  <td><?= e($p['doctor_name']) ?></td>
+                  <td><?= e(displayName($p['doctor_name'])) ?></td>
                   <td><?= e(formatDate($p['appt_date'])) ?></td>
                   <td><?= e(mb_substr((string)$p['diagnosis'], 0, 70)) ?></td>
                   <td>
@@ -35,4 +35,5 @@ require __DIR__ . '/../partials/sidebar.php';
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

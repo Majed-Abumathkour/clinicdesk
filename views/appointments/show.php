@@ -20,8 +20,8 @@ $role = Auth::role();
       <?php require __DIR__ . '/../partials/alerts.php'; ?>
       <div class="card">
         <div class="card-body">
-          <p><strong>Patient:</strong> <?= e($appointment['patient_name']) ?></p>
-          <p><strong>Doctor:</strong> <?= e($appointment['doctor_name']) ?> (<?= e($appointment['specialization_name']) ?>)</p>
+          <p><strong>Patient:</strong> <?= e(displayName($appointment['patient_name'])) ?></p>
+          <p><strong>Doctor:</strong> <?= e(displayName($appointment['doctor_name'])) ?> (<?= e($appointment['specialization_name']) ?>)</p>
           <p><strong>Date:</strong> <?= e(formatDate($appointment['appt_date'])) ?></p>
           <p><strong>Time:</strong> <?= e(formatTime($appointment['appt_time'])) ?></p>
           <p><strong>Status:</strong> <span class="badge badge-<?= e($statusClass[$appointment['status']] ?? 'secondary') ?>"><?= e($appointment['status']) ?></span></p>
@@ -64,4 +64,5 @@ $role = Auth::role();
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

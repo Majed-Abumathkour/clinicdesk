@@ -76,6 +76,8 @@ class UserController extends BaseController
             $this->redirectTo('users', 'create');
         }
 
+        $this->rejectInvalidName($name, 'users', 'create');
+
         if (!in_array($role, ['admin', 'doctor', 'patient'], true)) {
             setFlash('danger', 'Invalid role selected.');
             $this->redirectTo('users', 'create');
@@ -184,6 +186,8 @@ class UserController extends BaseController
             setFlash('danger', 'Name is required.');
             $this->redirectTo('users', 'edit', ['id' => $id]);
         }
+
+        $this->rejectInvalidName($name, 'users', 'edit', ['id' => $id]);
 
         if ((int) Auth::currentUser()['id'] === $id && $isActive === 0) {
             setFlash('danger', 'You cannot deactivate your own account.');
@@ -337,6 +341,8 @@ class UserController extends BaseController
             $this->redirectTo('users', 'profile');
         }
 
+        $this->rejectInvalidName($name, 'users', 'profile');
+
         try {
             if (!empty($_FILES['avatar']) && (int) ($_FILES['avatar']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
                 $dir = ($user['role'] ?? '') === 'doctor' ? DOCTOR_PHOTO_UPLOAD_DIR : AVATAR_UPLOAD_DIR;
@@ -358,6 +364,16 @@ class UserController extends BaseController
         }
 
         $this->redirectTo('users', 'profile');
+    }
+
+    private function rejectInvalidName(string $name, string $page, string $action, array $query = []): void
+    {
+        if (!containsHtmlTags($name)) {
+            return;
+        }
+
+        setFlash('danger', 'Name cannot contain HTML tags.');
+        $this->redirectTo($page, $action, $query);
     }
 
     private function uploadImage(array $file, string $targetDir, string $relativeDir, string $prefix, int $maxSize): string
@@ -412,3 +428,4 @@ class UserController extends BaseController
         }
     }
 }
+

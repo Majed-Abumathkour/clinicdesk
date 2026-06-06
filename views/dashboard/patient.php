@@ -19,7 +19,7 @@ require __DIR__ . '/../partials/sidebar.php';
         <div class="card card-primary">
           <div class="card-header"><h3 class="card-title">Next Upcoming Appointment</h3></div>
           <div class="card-body">
-            <p><strong>Doctor:</strong> <?= e($nextAppointment['doctor_name']) ?></p>
+            <p><strong>Doctor:</strong> <?= e(displayName($nextAppointment['doctor_name'])) ?></p>
             <p><strong>Date:</strong> <?= e(formatDate($nextAppointment['appt_date'])) ?></p>
             <p><strong>Time:</strong> <?= e(formatTime($nextAppointment['appt_time'])) ?></p>
           </div>
@@ -36,7 +36,7 @@ require __DIR__ . '/../partials/sidebar.php';
                 <tr>
                   <td><?= e(formatDate($appt['appt_date'])) ?></td>
                   <td><?= e(formatTime($appt['appt_time'])) ?></td>
-                  <td><?= e($appt['doctor_name']) ?></td>
+                  <td><?= e(displayName($appt['doctor_name'])) ?></td>
                   <td><span class="badge badge-warning"><?= e($appt['status']) ?></span></td>
                 </tr>
               <?php endforeach; ?>
@@ -48,4 +48,5 @@ require __DIR__ . '/../partials/sidebar.php';
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

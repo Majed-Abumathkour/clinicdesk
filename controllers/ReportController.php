@@ -63,8 +63,8 @@ class ReportController extends BaseController
 
         foreach ($rows as $row) {
             fputcsv($out, [
-                $row['patient_name'] ?? '',
-                $row['doctor_name'] ?? '',
+                displayName($row['patient_name'] ?? ''),
+                displayName($row['doctor_name'] ?? ''),
                 $row['specialization_name'] ?? '',
                 $row['appt_date'] ?? '',
                 $row['appt_time'] ?? '',
@@ -77,4 +77,5 @@ class ReportController extends BaseController
         exit;
     }
 }
+
 

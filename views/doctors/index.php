@@ -27,7 +27,7 @@ $baseUrl = appUrl('doctors', 'index', ['search' => $search ?? '']);
               <tbody>
               <?php foreach ($doctors as $doctor): ?>
                 <tr>
-                  <td><?= e($doctor['name']) ?></td>
+                  <td><?= e(displayName($doctor['name'])) ?></td>
                   <td><?= e($doctor['specialization_name']) ?></td>
                   <td><?= e((string)$doctor['consultation_fee']) ?></td>
                   <td><?= e($doctor['available_days']) ?></td>
@@ -45,4 +45,5 @@ $baseUrl = appUrl('doctors', 'index', ['search' => $search ?? '']);
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

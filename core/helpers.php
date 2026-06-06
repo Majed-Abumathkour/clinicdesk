@@ -23,10 +23,29 @@ if (!function_exists('sanitize')) {
     }
 }
 
+if (!function_exists('containsHtmlTags')) {
+    function containsHtmlTags(?string $value): bool
+    {
+        return preg_match('/<[^>]*>/', (string) $value) === 1;
+    }
+}
+
 if (!function_exists('e')) {
     function e(mixed $value): string
     {
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+if (!function_exists('displayName')) {
+    function displayName(mixed $value): string
+    {
+        $name = trim((string) $value);
+        if ($name === '') {
+            return '-';
+        }
+
+        return containsHtmlTags($name) ? 'Invalid name' : $name;
     }
 }
 
@@ -80,6 +99,13 @@ if (!function_exists('currentPage')) {
     }
 }
 
+if (!function_exists('currentAction')) {
+    function currentAction(): string
+    {
+        return $_GET['action'] ?? 'index';
+    }
+}
+
 if (!function_exists('methodIsPost')) {
     function methodIsPost(): bool
     {
@@ -95,4 +121,6 @@ if (!function_exists('abort403')) {
         exit;
     }
 }
+
+
 

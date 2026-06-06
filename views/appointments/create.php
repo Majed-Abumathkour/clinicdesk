@@ -21,7 +21,7 @@ require __DIR__ . '/../partials/sidebar.php';
                   <option value="">Choose...</option>
                   <?php foreach ($doctors as $doctor): ?>
                     <option value="<?= e((string)$doctor['id']) ?>" <?= (int)$selectedDoctorId === (int)$doctor['id'] ? 'selected' : '' ?>>
-                      <?= e($doctor['name']) ?> (<?= e($doctor['specialization_name']) ?>)
+                      <?= e(displayName($doctor['name'])) ?> (<?= e($doctor['specialization_name']) ?>)
                     </option>
                   <?php endforeach; ?>
                 </select>
@@ -55,4 +55,5 @@ require __DIR__ . '/../partials/sidebar.php';
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

@@ -30,7 +30,7 @@ $baseUrl = appUrl('users', 'index', ['role' => $filters['role'], 'search' => $fi
               <tbody>
               <?php foreach ($users as $item): ?>
                 <tr>
-                  <td><?= e($item['name']) ?></td>
+                  <td><?= e(displayName($item['name'])) ?></td>
                   <td><?= e($item['email']) ?></td>
                   <td><?= e($item['role']) ?></td>
                   <td><?= e($item['phone'] ?? '-') ?></td>
@@ -51,4 +51,5 @@ $baseUrl = appUrl('users', 'index', ['role' => $filters['role'], 'search' => $fi
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 

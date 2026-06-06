@@ -18,7 +18,7 @@ $days = isset($doctor['available_days']) ? array_map('trim', explode(',', (strin
             <input type="hidden" name="id" value="<?= e((string)$doctor['id']) ?>">
 
             <div class="form-row">
-              <div class="form-group col-md-6"><label>Doctor Name</label><input class="form-control" value="<?= e($doctor['name']) ?>" disabled></div>
+              <div class="form-group col-md-6"><label>Doctor Name</label><input class="form-control" value="<?= e(displayName($doctor['name'])) ?>" disabled></div>
               <div class="form-group col-md-6"><label>Phone</label><input class="form-control" value="<?= e($doctor['phone'] ?? '') ?>" disabled></div>
             </div>
 
@@ -52,4 +52,5 @@ $days = isset($doctor['available_days']) ? array_map('trim', explode(',', (strin
   </section>
 </div>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
+
 
